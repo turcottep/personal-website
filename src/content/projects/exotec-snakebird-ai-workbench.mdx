@@ -1,0 +1,54 @@
+export const metadata = {
+  slug: "exotec-snakebird-ai-workbench",
+  title: "Exotec Snakebird AI workbench",
+  role: "Independent game AI and simulation project",
+  period: "2026",
+  visibility: "Public experimentation repo",
+  summary:
+    "Built a local competitive AI sandbox for a CodinGame Snakebird challenge, with custom bot families, replay tooling, and benchmarking reports.",
+  outcomes: [
+    "Created a local simulation and visualization workflow for iterating on multiplayer snake bots.",
+    "Developed A*-based planning with danger scoring, race awareness, and ally coordination ideas.",
+    "Added benchmark harnesses and HTML reports to compare strategies beyond simple win/loss counts.",
+  ],
+  stack: ["Java", "Maven", "TypeScript", "Pixi.js", "C++", "Python"],
+  order: 7,
+}
+
+## Context
+
+This repo is a competitive AI workspace for a CodinGame Snakebird challenge. Instead of only writing one bot, I built an environment for repeated experimentation: referee logic, local simulation, visual debugging, benchmark harnesses, and multiple bot families.
+
+## What I built
+
+The project combines game infrastructure and strategy iteration.
+
+![Preview of one of the HTML benchmark reports used to compare routing and strategy behavior.](/project-assets/exotec/apple-route-report.png)
+
+*A report view from the experimentation workflow used to compare pathing behavior and strategy changes visually.*
+
+- A local referee and simulation environment for the game rules
+- A visual client and replay tooling to inspect behavior turn by turn
+- Multiple bot families with different planning strategies
+- Repeatable benchmark and regression reports exported as HTML artifacts
+
+## Technical focus
+
+The strongest bot work centered on path planning and safety evaluation.
+
+- A*-style routing under tight runtime constraints
+- Danger scoring for chokepoints, boundaries, and enemy races to contested apples
+- Ally-aware planning ideas for coordination instead of purely selfish routing
+- Profiling and isolated component tests to understand which heuristics were helping
+
+## Why this project is useful
+
+I like projects like this because they force a balance between algorithm quality and engineering workflow. Building a stronger bot was only part of the problem. I also needed a good debugging loop and meaningful benchmarks so I could improve decisions systematically.
+
+![Regression-oriented test report used to keep strategy changes measurable across scenarios.](/project-assets/exotec/test-results-report.png)
+
+*Another example of the reporting layer that made strategy iteration more disciplined than simple ladder play.*
+
+## Engineering decisions
+
+The project became much more useful once the benchmarking and reporting workflow was strong enough to evaluate changes repeatedly. In this kind of environment, good tooling is a major part of building a better bot.
