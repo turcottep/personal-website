@@ -23,10 +23,15 @@ const monoFont = Geist_Mono({
 export const metadata: Metadata = {
   title: `${site.name} | ${site.role}`,
   description: site.description,
+  metadataBase: new URL(site.url),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: `${site.name} | ${site.role}`,
     description: site.description,
     siteName: site.name,
+    url: "/",
     type: "website",
   },
   twitter: {

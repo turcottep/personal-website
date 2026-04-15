@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, Download, Mail } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, Download, Mail } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { getProjectBySlug, projectSlugs } from "@/lib/projects"
@@ -134,6 +134,15 @@ export default async function ProjectPage({ params }: PageProps) {
           >
             <Download className="size-4" />
             Resume
+          </a>
+          <a
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-sm font-semibold text-white transition hover:bg-white/10"
+            href={site.github}
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+            <ArrowUpRight className="size-4" />
           </a>
         </div>
       </section>

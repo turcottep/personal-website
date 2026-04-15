@@ -1,12 +1,24 @@
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ??
+  process.env.VERCEL_URL ??
+  "http://localhost:3000"
+
+const normalizedSiteUrl = siteUrl.startsWith("http")
+  ? siteUrl
+  : `https://${siteUrl}`
+
 export const site = {
   name: "Philippe Turcotte",
-  role: "Full-stack & AI Engineer",
+  role: "AI Developer",
+  url: normalizedSiteUrl,
   location: "Sherbrooke, QC",
   email: "philippe.turcotte3@usherbrooke.ca",
   phone: "+1 819 640 5828",
+  github: "https://github.com/turcottep",
   linkedin: "https://www.linkedin.com/in/philippe-turcotte-734a3b159/",
   resume: "/resume-philippe-turcotte.pdf",
-  availability: "Available for full-time software roles after May 2026",
+  availability: "Master's in AI, graduating May 2026",
   description:
     "I build AI-powered products, fast web applications, and performance-sensitive systems with a product mindset.",
 } as const

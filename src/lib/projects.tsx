@@ -1,45 +1,45 @@
-import type { ComponentType } from "react"
+import type { ComponentType } from "react";
 
 import PodcastClipGeneration, {
   metadata as podcastClipGenerationMetadata,
-} from "@/content/projects/automated-podcast-clip-generation.mdx"
+} from "@/content/projects/automated-podcast-clip-generation.mdx";
 import ArcAgiAgentWorkbench, {
   metadata as arcAgiAgentWorkbenchMetadata,
-} from "@/content/projects/arc-agi-agent-workbench.mdx"
+} from "@/content/projects/arc-agi-agent-workbench.mdx";
 import ExotecSnakebirdAiWorkbench, {
   metadata as exotecSnakebirdAiWorkbenchMetadata,
-} from "@/content/projects/exotec-snakebird-ai-workbench.mdx"
+} from "@/content/projects/exotec-snakebird-ai-workbench.mdx";
 import JaneStreetModelReconstruction, {
   metadata as janeStreetModelReconstructionMetadata,
-} from "@/content/projects/jane-street-model-reconstruction.mdx"
+} from "@/content/projects/jane-street-model-reconstruction.mdx";
 import JaneStreetNeolithicReverseEngineering, {
   metadata as janeStreetNeolithicReverseEngineeringMetadata,
-} from "@/content/projects/jane-street-neolithic-reverse-engineering.mdx"
+} from "@/content/projects/jane-street-neolithic-reverse-engineering.mdx";
 import ShopifyInventoryAutomation, {
   metadata as shopifyInventoryAutomationMetadata,
-} from "@/content/projects/shopify-inventory-and-fulfillment-automation.mdx"
+} from "@/content/projects/shopify-inventory-and-fulfillment-automation.mdx";
 import SolanaNftArbitrageEngine, {
   metadata as solanaNftArbitrageEngineMetadata,
-} from "@/content/projects/solana-nft-arbitrage-engine.mdx"
+} from "@/content/projects/solana-nft-arbitrage-engine.mdx";
 import TaxStrategyWebApplication, {
   metadata as taxStrategyWebApplicationMetadata,
-} from "@/content/projects/tax-strategy-web-application.mdx"
+} from "@/content/projects/tax-strategy-web-application.mdx";
 
 export type ProjectMetadata = {
-  slug: string
-  title: string
-  role: string
-  period: string
-  visibility: string
-  summary: string
-  outcomes: string[]
-  stack: string[]
-  order: number
-}
+  slug: string;
+  title: string;
+  role: string;
+  period: string;
+  visibility: string;
+  summary: string;
+  outcomes: string[];
+  stack: string[];
+  order: number;
+};
 
 export type Project = ProjectMetadata & {
-  Content: ComponentType
-}
+  Content: ComponentType;
+};
 
 const projectModules: Project[] = [
   {
@@ -74,12 +74,12 @@ const projectModules: Project[] = [
     ...shopifyInventoryAutomationMetadata,
     Content: ShopifyInventoryAutomation,
   },
-].sort((a, b) => a.order - b.order)
+].sort((a, b) => a.order - b.order);
 
-export const projects = projectModules
+export const projects = projectModules;
 
-export const projectSlugs = projects.map((project) => project.slug)
+export const projectSlugs = projects.map((project) => project.slug);
 
 export function getProjectBySlug(slug: string) {
-  return projects.find((project) => project.slug === slug)
+  return projects.find((project) => project.slug === slug);
 }
